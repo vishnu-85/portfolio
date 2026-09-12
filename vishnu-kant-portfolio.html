@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vishnu Kant — Full-Stack Developer (Angular · Node.js)</title>
+<meta name="description" content="Vishnu Kant, full-stack developer with 8+ years building Angular front ends and Node.js/Express services for GIS analytics, real-estate and government platforms." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D1013;
+    --surface: #14181D;
+    --surface-2: #191E24;
+    --line: #262C34;
+    --line-soft: #1D2228;
+    --text: #E7E9EC;
+    --text-dim: #9AA3AF;
+    --text-faint: #626975;
+    --accent: #4FD1C5;
+    --accent-dim: #2E7B74;
+    --amber: #E8A35C;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --max: 1120px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+
+  ::selection{ background:var(--accent); color:#0D1013; }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* background grid texture, blueprint-style */
+  .grid-field{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(to right, var(--line-soft) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    pointer-events:none;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:fixed; top:0; left:0; right:0;
+    z-index:50;
+    background:rgba(13,16,19,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .nav .id{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.02rem;
+    letter-spacing:0.01em;
+  }
+  .nav .id span{color:var(--accent);}
+  .nav-links{
+    display:flex; gap:28px;
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--text-dim);
+  }
+  .nav-links a{transition:color .15s ease;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:3px;
+    color:var(--text);
+    transition:border-color .15s ease, color .15s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{ border-color:var(--accent); color:var(--accent); }
+  .nav-toggle{ display:none; }
+
+  @media (max-width: 760px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:168px 0 96px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .status-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--text-dim);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:3px;
+    margin-bottom:28px;
+  }
+  .status-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 3px rgba(79,209,197,0.15);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 2.5fr 1fr;
+    gap: 14px;
+    align-items: flex-start;
+    position:relative;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.6rem, 6vw, 4.4rem);
+    line-height:1.03;
+    letter-spacing:-0.01em;
+  }
+  .hero .role-line{
+    font-family:var(--font-mono);
+    color:var(--accent);
+    font-size:1.02rem;
+    margin-top:20px;
+  }
+  .hero p.pitch{
+    max-width:56ch;
+    color:var(--text-dim);
+    font-size:1.06rem;
+    margin-top:20px;
+  }
+  .hero-actions{
+    display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:0.86rem;
+    padding:12px 20px;
+    border-radius:3px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{ background:var(--accent); color:#08130F; font-weight:500; }
+  .btn-primary:hover{ transform:translateY(-1px); background:#63dbd0; }
+  .btn-ghost{ border:1px solid var(--line); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+
+  .hero-panel{
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:4px;
+    padding:26px;
+  }
+  .hero-panel .panel-label{
+    font-family:var(--font-mono);
+    font-size:0.74rem;
+    color:var(--text-faint);
+    margin-bottom:18px;
+  }
+  .stat-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:12px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .stat-row:last-child{ border-bottom:none; }
+  .stat-row .num{
+    font-family:var(--font-display);
+    font-size:1.7rem; font-weight:700; color:var(--text);
+  }
+  .stat-row .label{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--text-dim);
+    text-align:right;
+  }
+
+  .marquee-tags{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-top:44px;
+  }
+  .marquee-tags span{
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    color:var(--text-dim);
+    border:1px solid var(--line);
+    padding:5px 10px;
+    border-radius:3px;
+  }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero{ padding-top:120px; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:88px 0; border-bottom:1px solid var(--line); position:relative; }
+  .sec-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; margin-bottom:44px;
+    flex-wrap:wrap;
+  }
+  .sec-head h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(1.6rem, 3vw, 2.1rem);
+  }
+  .sec-head .sec-note{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--text-faint);
+    max-width:34ch;
+    text-align:right;
+  }
+  @media (max-width:640px){
+    .sec-head .sec-note{ text-align:left; }
+  }
+
+  /* ---------- SUMMARY ---------- */
+  .summary-body{
+    display:grid;
+    grid-template-columns: 200px 1fr;
+    gap:48px;
+  }
+  .summary-body .tag-col{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--text-faint);
+  }
+  .summary-body p{
+    font-size:1.1rem;
+    color:var(--text-dim);
+    max-width:70ch;
+  }
+  .summary-body p + p{ margin-top:18px; }
+  @media (max-width:760px){
+    .summary-body{ grid-template-columns:1fr; gap:16px; }
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-matrix{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .skill-row{
+    padding:24px 28px;
+    border-bottom:1px solid var(--line);
+    border-right:1px solid var(--line);
+  }
+  .skill-row:nth-child(2n){ border-right:none; }
+  .skill-row .cat{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--accent);
+    margin-bottom:12px;
+  }
+  .chip-list{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip-list span{
+    font-size:0.86rem;
+    color:var(--text-dim);
+    background:var(--surface-2);
+    border:1px solid var(--line-soft);
+    padding:5px 10px;
+    border-radius:3px;
+  }
+  @media (max-width:700px){
+    .skills-matrix{ grid-template-columns:1fr; }
+    .skill-row:nth-child(2n){ border-right:1px solid var(--line); }
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ position:relative; }
+  .tl-item{
+    display:grid;
+    grid-template-columns: 100px 1fr;
+    gap:32px;
+    padding:36px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .tl-item:first-child{ border-top:none; padding-top:0; }
+  .tl-index{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--text-faint);
+    padding-top:4px;
+  }
+  .tl-content h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.3rem;
+  }
+  .tl-meta{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--text-dim);
+    margin-top:8px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .tl-meta .dur{ color:var(--accent); }
+  .tl-content p.desc{
+    color:var(--text-dim);
+    margin-top:16px;
+    max-width:72ch;
+  }
+  .tl-bullets{ margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+  .tl-bullets li{
+    color:var(--text-dim);
+    font-size:0.96rem;
+    padding-left:18px;
+    position:relative;
+    max-width:74ch;
+  }
+  .tl-bullets li::before{
+    content:'';
+    position:absolute; left:0; top:0.6em;
+    width:6px; height:1px;
+    background:var(--accent);
+  }
+  .tl-stack{
+    margin-top:18px;
+    display:flex; flex-wrap:wrap; gap:7px;
+  }
+  .tl-stack span{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--text-faint);
+    border:1px solid var(--line-soft);
+    padding:4px 8px;
+    border-radius:3px;
+  }
+  @media (max-width:640px){
+    .tl-item{ grid-template-columns:1fr; gap:10px; }
+  }
+
+  /* ---------- EDUCATION / LANG ---------- */
+  .edu-lang-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:48px;
+  }
+  .edu-item{ padding:18px 0; border-bottom:1px solid var(--line-soft); }
+  .edu-item:last-child{ border-bottom:none; }
+  .edu-item .deg{ font-family:var(--font-display); font-weight:600; font-size:1.05rem; }
+  .edu-item .inst{ font-family:var(--font-mono); font-size:0.82rem; color:var(--text-dim); margin-top:6px; }
+  .lang-row{ display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line-soft); }
+  .lang-row:last-child{ border-bottom:none; }
+  .lang-row .lname{ font-weight:500; }
+  .lang-row .lprof{ font-family:var(--font-mono); font-size:0.8rem; color:var(--text-faint); }
+  @media (max-width:700px){
+    .edu-lang-grid{ grid-template-columns:1fr; gap:36px; }
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{ border-bottom:none; }
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .contact-grid h2{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    line-height:1.15;
+  }
+  .contact-grid p{ color:var(--text-dim); margin-top:18px; max-width:48ch; }
+  .contact-cards{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+  .c-card{
+    background:var(--surface);
+    padding:18px 22px;
+    display:flex; align-items:center; gap:14px;
+    transition:background .15s ease;
+  }
+  .c-card:hover{ background:var(--surface-2); }
+  .c-card .ico{ color:var(--accent); flex:none; }
+  .c-card .clabel{ font-family:var(--font-mono); font-size:0.72rem; color:var(--text-faint); }
+  .c-card .cvalue{ font-size:0.94rem; margin-top:2px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:32px 0 40px; }
+  .foot-row{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--font-mono); font-size:0.76rem; color:var(--text-faint);
+    flex-wrap:wrap; gap:12px;
+  }
+  .foot-row a{ color:var(--text-dim); transition:color .15s ease; }
+  .foot-row a:hover{ color:var(--accent); }
+  .foot-links{ display:flex; gap:20px; }
+
+  /* reveal on load */
+  .reveal{ opacity:0; transform:translateY(14px); animation: rise .7s ease forwards; }
+  .reveal.d1{ animation-delay:.05s; }
+  .reveal.d2{ animation-delay:.15s; }
+  .reveal.d3{ animation-delay:.25s; }
+  .reveal.d4{ animation-delay:.35s; }
+  @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ animation:none; opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="id">Vishnu Kant<span>.</span></div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="grid-field"></div>
+    <div class="wrap">
+      <div class="status-badge reveal d1"><span class="status-dot"></span> Immediate joiner — open to new roles</div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="reveal d1">Angular front ends for<br>enterprise-grade platforms.</h1>
+          <div class="role-line reveal d2">Angular · TypeScript · Node.js · Express · PostgreSQL</div>
+          <p class="pitch reveal d2">8+ years building enterprise web applications — from Angular front ends with GIS mapping and Power BI reporting, to secure Node.js and Express APIs backing them. Based in Gurugram, India.</p>
+          <div class="hero-actions reveal d3">
+            <a class="btn btn-primary" href="mailto:vishnukantlav291@gmail.com">Email me</a>
+            <a class="btn btn-ghost" href="https://wa.me/918505975392" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-ghost" href="https://github.com/vishnu-85" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div class="marquee-tags reveal d4">
+            <span>Angular 18+</span><span>RxJS</span><span>NgRx</span><span>Angular Material</span>
+            <span>Node.js</span><span>Express.js</span><span>PostgreSQL</span><span>MongoDB</span>
+            <span>Leaflet</span><span>OpenLayers</span><span>Power BI</span><span>GitHub Copilot</span>
+          </div>
+        </div>
+        <img src="./img/VK_.png" alt="" style="border-radius: 50%; width: 100%;">
+        <!-- <div class="hero-panel reveal d3">
+          <div class="panel-label">// snapshot</div>
+          <div class="stat-row"><span class="num">8+</span><span class="label">years in production<br>Angular &amp; Node.js</span></div>
+          <div class="stat-row"><span class="num">3</span><span class="label">enterprise domains —<br>real estate, rail, gov-tech</span></div>
+          <div class="stat-row"><span class="num">2</span><span class="label">platforms shipped solo<br>front end to database</span></div>
+          <div class="stat-row"><span class="num">GIS</span><span class="label">mapping &amp; analytics<br>Leaflet · OpenLayers</span></div>
+        </div> -->
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>About</h2>
+        <div class="sec-note">What I actually do, in plain terms</div>
+      </div>
+      <div class="summary-body">
+        <div class="tag-col">// summary</div>
+        <div>
+          <p>I design and build enterprise web applications end to end — Angular on the front end, Node.js and Express on the back end, PostgreSQL underneath. Most of my recent work sits at the intersection of GIS mapping, business intelligence and real-estate data: dashboards that turn large property and market datasets into something a non-technical user can actually read.</p>
+          <p>I care about the parts of an application that don't show up in a demo: reactive forms that don't fight the user, lazy-loaded modules that keep first load fast, OnPush change detection that keeps large dashboards responsive, and REST APIs with proper JWT auth and role-based access underneath. I also use GitHub Copilot deliberately — for tests, refactors and documentation — rather than as a crutch, which shows up in faster delivery without a drop in code quality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Skills</h2>
+        <div class="sec-note">Grouped by where they sit in the stack</div>
+      </div>
+      <div class="skills-matrix">
+        <div class="skill-row">
+          <div class="cat">Frontend</div>
+          <div class="chip-list">
+            <span>Angular 16+</span><span>TypeScript</span><span>JavaScript ES6+</span><span>RxJS</span><span>NgRx</span><span>Angular Material</span><span>Reactive Forms</span><span>Angular Routing</span><span>Bootstrap</span><span>Spartacus</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat">Backend</div>
+          <div class="chip-list">
+            <span>Node.js</span><span>Express.js</span><span>REST API Design</span><span>JWT Authentication</span><span>Role-Based Authorization</span><span>API Security</span><span>API Integration</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat">Database</div>
+          <div class="chip-list">
+            <span>PostgreSQL</span><span>MongoDB</span><span>ClickHouse</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat">Mapping &amp; data visualization</div>
+          <div class="chip-list">
+            <span>Leaflet</span><span>OpenLayers</span><span>GeoJSON</span><span>AmCharts</span><span>Power BI</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat">Architecture &amp; performance</div>
+          <div class="chip-list">
+            <span>Micro-frontends</span><span>Lazy Loading</span><span>OnPush Change Detection</span><span>Reusable Components</span><span>Performance Optimization</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat">Tooling &amp; process</div>
+          <div class="chip-list">
+            <span>Git &amp; GitHub</span><span>GitHub Actions</span><span>Docker</span><span>Jira</span><span>Agile / Scrum</span><span>GitHub Copilot</span><span>Unit Testing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Experience</h2>
+        <div class="sec-note">Reverse chronological, 2016 → present</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-index">01</div>
+          <div class="tl-content">
+            <h3>Senior Angular Developer — Estater Pvt Ltd</h3>
+            <div class="tl-meta"><span>Jaipur, India</span><span class="dur">June 2018 – June 2026</span></div>
+            <p class="desc">Architected and built three connected products for the same company: Estater Markets, a subscription real-estate intelligence platform combining GIS mapping with Power BI reporting; Estater Meter, a property valuation engine backed by PostgreSQL and ClickHouse; and an admin dashboard for managing subscriptions, roles and platform data.</p>
+            <ul class="tl-bullets">
+              <li>Built interactive Angular dashboards and GIS visualizations with Angular Material, Leaflet and OpenLayers, turning dense real-estate datasets into readable market intelligence.</li>
+              <li>Kept large, data-heavy screens responsive using reusable components, reactive forms, lazy-loaded modules, RxJS, NgRx state management and OnPush change detection.</li>
+              <li>Designed secure REST APIs in Node.js and Express, pairing PostgreSQL for transactional data with ClickHouse for fast aggregation over large volumes.</li>
+              <li>Implemented JWT authentication and role-based authorization across admin and customer-facing workflows.</li>
+              <li>Used GitHub Copilot and its CLI across the stack to speed up test writing, refactors, debugging and documentation.</li>
+              <li>Set up GitHub Actions pipelines to automate testing, code-quality checks and deployment for both the Angular front end and the Node.js services.</li>
+            </ul>
+            <div class="tl-stack">
+              <span>Angular 16+</span><span>TypeScript</span><span>RxJS</span><span>NgRx</span><span>Leaflet</span><span>OpenLayers</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span><span>ClickHouse</span><span>GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-index">02</div>
+          <div class="tl-content">
+            <h3>Developer — Velocis Systems Private Limited</h3>
+            <div class="tl-meta"><span>New Delhi, India</span><span class="dur">April 2017 – June 2018</span></div>
+            <p class="desc">Worked on the IRCTC railway reservation platform — the interfaces for train search, passenger details, fare review and payment, used at national scale.</p>
+            <ul class="tl-bullets">
+              <li>Built reusable, modular Angular and TypeScript components for the train search, passenger and payment flows.</li>
+              <li>Reduced unnecessary loading and improved responsiveness through lazy-loaded feature modules and centralized NgRx state.</li>
+              <li>Contributed frontend capabilities to a mission-critical, large-scale public booking platform.</li>
+            </ul>
+            <div class="tl-stack">
+              <span>Angular</span><span>TypeScript</span><span>JavaScript</span><span>PrimeNG</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-index">03</div>
+          <div class="tl-content">
+            <h3>Developer — Supportspark</h3>
+            <div class="tl-meta"><span>New Delhi, India</span><span class="dur">Aug 2016 – April 2017</span></div>
+            <p class="desc">Built a government service portal with citizen-facing modules, an admin panel, and a digital wallet for paying utilities and tracking balances — including integration with external e-District systems.</p>
+            <ul class="tl-bullets">
+              <li>Built the backend with Spring Boot and Hibernate, backed by a MySQL database.</li>
+              <li>Set up stateless authentication and role-based authorization using Spring Security and JWT.</li>
+              <li>Integrated a secure third-party payment gateway for wallet top-ups with encrypted transaction processing.</li>
+              <li>Built the citizen-facing UI in AngularJS.</li>
+            </ul>
+            <div class="tl-stack">
+              <span>AngularJS</span><span>JavaScript</span><span>Spring Boot</span><span>Spring Data JPA</span><span>MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Education &amp; languages</h2>
+      </div>
+      <div class="edu-lang-grid">
+        <div>
+          <div class="edu-item">
+            <div class="deg">MCA — Master of Computer Applications</div>
+            <div class="inst">IGNOU, New Delhi · 2016</div>
+          </div>
+          <div class="edu-item">
+            <div class="deg">B.Sc.</div>
+            <div class="inst">Bundelkhand University · 2012</div>
+          </div>
+        </div>
+        <div>
+          <div class="lang-row"><span class="lname">English</span><span class="lprof">Professional working proficiency</span></div>
+          <div class="lang-row"><span class="lname">Hindi</span><span class="lprof">Native proficiency</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Let's talk about your project.</h2>
+        <p>Open to full-time roles and freelance engagements — Angular front ends, Node.js APIs, or the full stack in between. I usually reply within a day.</p>
+        <div class="hero-actions" style="margin-top:28px;">
+          <a class="btn btn-primary" href="mailto:vishnukantlav291@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://wa.me/918505975392" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="contact-cards">
+        <a class="c-card" href="mailto:vishnukantlav291@gmail.com">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <div><div class="clabel">Email</div><div class="cvalue">vishnukantlav291@gmail.com</div></div>
+        </a>
+        <a class="c-card" href="tel:+918505975392">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+          <div><div class="clabel">Phone</div><div class="cvalue">+91 85059 75392</div></div>
+        </a>
+        <a class="c-card" href="https://www.linkedin.com/in/vishnukant-luv/" target="_blank" rel="noopener">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12"/><path d="M10 13c0-2.2 1.8-4 4-4s4 1.8 4 4v8"/></svg>
+          <div><div class="clabel">LinkedIn</div><div class="cvalue">linkedin.com/in/vishnukant-luv</div></div>
+        </a>
+        <a class="c-card" href="https://github.com/vishnu-85" target="_blank" rel="noopener">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.3-.3-4.6-1.1-4.6-5a4 4 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.9 1a10 10 0 0 1 5.2 0c2-1.3 2.9-1 2.9-1 .6 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+          <div><div class="clabel">GitHub</div><div class="cvalue">github.com/vishnu-85</div></div>
+        </a>
+        <a class="c-card" href="#">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-9.5-8.5C.8 9.3 2 6 5 5.2c1.8-.5 3.4.2 4.5 1.7C10.6 5.4 12.2 4.7 14 5.2c3 .8 4.2 4.1 2.5 7.3C14 16.6 12 21 12 21z"/></svg>
+          <div><div class="clabel">Location</div><div class="cvalue">Gurugram, India</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Vishnu Kant. Built by hand, not a template.</div>
+    <div class="foot-links">
+      <a href="https://github.com/vishnu-85" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vishnukant-luv/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://wa.me/918505975392" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
