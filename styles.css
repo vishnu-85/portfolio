@@ -385,7 +385,7 @@ a.logo span{
 .why-hire-text-grid{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+    gap: 20px;
 }
 /* .feature-block:nth-child(1), .feature-block:nth-child(3), .feature-block:nth-child(5) { 
   margin-left: 0;
@@ -442,7 +442,7 @@ a.logo span{
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: 20px;
 }
 
 .service-card {
@@ -524,7 +524,7 @@ a.logo span{
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  gap: 20px;
 }
 
 .project-card {
@@ -865,7 +865,7 @@ footer {
   .about-container,
   .contact-container {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 20px;
   }
 
   .hero-content {
